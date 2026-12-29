@@ -404,20 +404,28 @@ internal sealed class Builder
         }
     }
 
+    /// <summary>官方 AddOnContent NCA 头惯例：0x205=5(Data)、0x21C=10.4.0；Meta NCA 为 13.2.0。
+    /// 之前写成枚举 Data(4) 实为 LegalInformation，且 SDK 用 0x000B0000(0.11.0)，
+    /// 经 hacBrewPackLZ 合并后 HOS 安装报 2005-0003 filesystem corrupted。</summary>
+    private const uint DlcDataSdkVersion = 0x0A040000;
+    private const uint DlcMetaSdkVersion = 0x0D020000;
+
     /// <summary>v34：写一个 DLC 的 Data NCA 与 AddOnContent CNMT。</summary>
     private void WriteDlc(DlcInput dlc)
     {
         var sections = new NcaSection?[] { NcaSections.RomFs(RomFsBuilder.Build(dlc.DataDir), !_options.Plaintext, null) };
-        var data = _nsp.WriteNca(_writer, "Data", NcaContentType.Data, dlc.TitleId, sections, null);
+        var data = _nsp.WriteNca(_writer, "Data", NcaContentType.PublicData, dlc.TitleId, sections, null,
+            sdkVersion: DlcDataSdkVersion);
         var records = new List<ContentRecord> { new(data, Cnmt.ContentTypeData) };
-        WriteMeta(dlc.TitleId, Cnmt.BuildAddOn(dlc.TitleId, dlc.BaseId, records));
+        WriteMeta(dlc.TitleId, Cnmt.BuildAddOn(dlc.TitleId, dlc.BaseId, records), DlcMetaSdkVersion);
     }
 
-    private void WriteMeta(ulong titleId, byte[] cnmt)
+    private void WriteMeta(ulong titleId, byte[] cnmt, uint? sdkVersion = null)
     {
         var pfs0 = Pfs0Builder.Build([(Cnmt.FileName(titleId, cnmt[0x0C]), new BytesSource(cnmt))]);
         var sections = new NcaSection?[] { NcaSections.Pfs0(pfs0, NcaSections.MetaHashBlockSize, !_options.Plaintext) };
-        _nsp.WriteNca(_writer, "Meta", NcaContentType.Meta, titleId, sections, null, ".cnmt.nca");
+        _nsp.WriteNca(_writer, "Meta", NcaContentType.Meta, titleId, sections, null, ".cnmt.nca",
+            sdkVersion: sdkVersion);
     }
 
     private void PrintSummary(ulong titleId, string nspPath, CompressionSummary? summary)

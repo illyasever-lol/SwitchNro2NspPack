@@ -537,7 +537,9 @@ internal static class PackService
     private static Options MakeOptions(PackJob job, Keyset keyset)
     {
         // DLC / 解锁器按官方 AddOnContent 规范不设系统版本：CNMT 0x28 固定 0x00010000（本体 1.0.0 起），
-        // NCA SDK 固定取下限 11.0.0，与参考程序 hacBrewPackLZ 一致，避免所选 --fw 影响 DLC 数据。
+        // 默认 SDK 取下限 11.0.0 避免所选 --fw 影响 DLC；但 Builder.WriteDlc 会按官方头覆盖
+        // Data NCA=0x0A040000、Meta NCA=0x0D020000，且 ContentType 用 PublicData(5=Data)，
+        // 否则经 hacBrewPackLZ 合并后 HOS 安装报 2005-0003 filesystem corrupted。
         bool isDlcMode = job.Mode is PackMode.Dlc or PackMode.DlcUnlocker;
         var o = new Options
         {

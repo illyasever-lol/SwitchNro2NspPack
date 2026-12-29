@@ -1,4 +1,4 @@
-# SwitchNro2NspPack v1.0
+# SwitchNro2NspPack v1.0.1
 
 
 
@@ -472,7 +472,7 @@
 
     <TargetFramework>net10.0</TargetFramework>
 
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
 
     <PublishSingleFile>true</PublishSingleFile>
 

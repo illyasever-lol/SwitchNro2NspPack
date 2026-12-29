@@ -3,7 +3,7 @@ namespace SwitchNro2NspPack;
 internal static class AppInfo
 {
     public const string Name = "SwitchNro2NspPack";
-    public const string Version = "1.0.0";
+    public const string Version = "1.0.1";
 }
 
 internal enum UiLevel
