@@ -1,0 +1,42 @@
+# 构建产物
+bin/
+obj/
+publish/
+publish_next/
+publish_stage/
+publish_tmp/
+cli_result.txt
+
+# 运行时缓存与日志
+cache/
+test_*.log
+*.log
+
+# 密钥、游戏内容与大体积临时文件
+*.keys
+prod.keys
+keys.txt
+*.nsp
+*.nca
+*.xci
+*.nsz
+*.xcz
+_probe/
+_smoke/
+_tmp_*/
+
+# 开发期截图与内部工程笔记（含本机路径，不纳入公开仓库）
+screenshots/*.png
+*.miora
+PROJECT_NOTES.md
+
+# Python 缓存（发布工作流脚本为本地资产，不纳入仓库）
+__pycache__/
+*.pyc
+
+# 编辑器与系统
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
