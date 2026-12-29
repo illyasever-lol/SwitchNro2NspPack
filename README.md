@@ -2,19 +2,13 @@
 
 
 
-> Windows 下开箱即用的 Switch 自制包打包工具（单文件免安装，无需配置 `.NET` 运行环境，也不用额外下载 `hacpack`）。  
+> Windows 下开箱即用的 Switch 自制包打包工具（单文件免安装，无需配置 `.NET` 运行环境，也不用额外下载 `hacpack`）。
 
 > 同时提供图形界面（GUI）与命令行（CLI），**游戏本体 / 升级补丁（支持省空间增量补丁）/ DLC / DLC 解锁器 / 桌面快捷方式（插件前端）/ 模拟器 ROM 直启前端**，六种常用功能一站式搞定。
 
 
 
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)](#5-自己编译源码)
-
-[![Runtime](https://img.shields.io/badge/.NET-10%20SelfContained-512BD4?style=flat-square)](#5-自己编译源码)
-
-[![License](https://img.shields.io/badge/license-GPL--2.0--only%20%2B%20MITNC--1.0-green?style=flat-square)](#6-致谢与免责声明)
-
-
+- **适用平台**：Windows x64（`.NET 10 SelfContained` 单文件，无需安装运行库）
 
 - **发布文件**：`SwitchNro2NspPack.exe`（约 `38.3 MB`，只有一个文件，双击就能用；不会往 C 盘写临时垃圾，缓存默认放在程序旁边的 `cache\` 文件夹）
 
@@ -52,21 +46,63 @@
 
 
 
-| 模式 | 打包出什么 | 编号 / 版本规律 | 适合什么场景 |
+- **打包本体 BASE**
 
-| :--- | :--- | :--- | :--- |
+  - 输出：完整游戏安装包（Application NSP）
 
-| **打包本体 BASE** | 完整游戏安装包（Application NSP） | `0100XXXXXXXX0000`，`v0` | 把解包后的游戏或自制程序重新打成可安装本体；支持多 Program 合集结构（`program1..63`、`controlN` 等） |
+  - 规则：`0100XXXXXXXX0000`，`v0`
 
-| **打包 UPD** | 升级补丁包（Patch NSP） | `本体编号 \| 0x800`，`v >= 65536` | 制作汉化、Mod 或版本更新补丁；选上「本体文件」就能只打包改动部分（BKTR 增量补丁），大幅减小体积，也支持纯 RomFS 补丁 |
+  - 说明：把解包后的游戏或自制程序重新打成可安装本体；支持多 Program 合集结构（`program1..63`、`controlN`、`htmldocN`、`legalinfoN`）。
 
-| **生成 DLC** | 扩展内容包（AddOnContent NSP） | 末 4 位在 `1000..1FFF` | 手动打包单个 DLC，程序会自动根据 DLC 编号反推出对应的游戏本体 |
 
-| **生成 DLC 解锁器** | 超小 DLC 解锁包（仅含 `dlc.txt`） | 支持批量生成 | 提供连续、等差步长、自定义编号、扫描文件夹四种批量方式，并有三种命名格式可选 |
 
-| **插件前端生成** | 桌面直启快捷方式（约 350–850 KB） | 自动随机生成独立编号（可手改） | 把 TF 卡里的 `.nro` 插件/自制软件做成桌面图标，点一下直接打开，不用每次进相册找 |
+- **打包 UPD**
 
-| **全能模拟器 ROM 前端** | 模拟器游戏直启图标（约 400–850 KB） | 自动随机生成独立编号（可手改） | 给 RetroArch 游戏制作桌面图标，支持 `.lpl` 播放列表、单个 ROM 或整个文件夹批量生成，并按后缀自动推荐核心 |
+  - 输出：升级补丁包（Patch NSP）
+
+  - 规则：`本体编号 | 0x800`，`v >= 65536`
+
+  - 说明：制作汉化、Mod 或版本更新补丁；选上「本体文件」就能只打包改动部分（BKTR 增量补丁），大幅减小体积，也支持纯 RomFS 补丁。
+
+
+
+- **生成 DLC**
+
+  - 输出：扩展内容包（AddOnContent NSP）
+
+  - 规则：末 4 位在 `1000..1FFF`
+
+  - 说明：手动打包单个 DLC，程序会自动根据 DLC 编号反推出对应的游戏本体。
+
+
+
+- **生成 DLC 解锁器**
+
+  - 输出：超小 DLC 解锁包（仅含 `dlc.txt`）
+
+  - 规则：支持批量生成
+
+  - 说明：提供连续、等差步长、自定义编号、扫描文件夹四种批量方式，并有三种命名格式可选。
+
+
+
+- **插件前端生成**
+
+  - 输出：桌面直启快捷方式（约 350–850 KB）
+
+  - 规则：自动随机生成独立编号（可手改）
+
+  - 说明：把 TF 卡里的 `.nro` 插件/自制软件做成桌面图标，点一下直接打开，不用每次进相册找。
+
+
+
+- **全能模拟器 ROM 前端**
+
+  - 输出：模拟器游戏直启图标（约 400–850 KB）
+
+  - 规则：自动随机生成独立编号（可手改）
+
+  - 说明：给 RetroArch 游戏制作桌面图标，支持 `.lpl` 播放列表、单个 ROM 或整个文件夹批量生成，并按后缀自动推荐核心。
 
 
 
@@ -90,55 +126,51 @@
 
 
 
-<details open>
+- **主界面（打包本体 BASE）**
 
-<summary><strong>常用模式截图（点击展开/收起）</strong></summary>
-
-
-
-| 主界面（打包本体 BASE） | 打包 UPD（含 BKTR 增量入口） |
-
-| :---: | :---: |
-
-| ![主界面](screenshots/release_v1/release-main.png) | ![UPD 模式](screenshots/release_v1/release-update-bktr.png) |
+  ![主界面](screenshots/release_v1/release-main.png)
 
 
 
-| 生成 DLC | 生成 DLC 解锁器 |
+- **打包 UPD（含 BKTR 增量入口）**
 
-| :---: | :---: |
-
-| ![DLC 模式](screenshots/release_v1/release-dlc.png) | ![解锁器模式](screenshots/release_v1/release-unlocker.png) |
+  ![UPD 模式](screenshots/release_v1/release-update-bktr.png)
 
 
 
-</details>
+- **生成 DLC**
+
+  ![DLC 模式](screenshots/release_v1/release-dlc.png)
 
 
 
-<details>
+- **生成 DLC 解锁器**
 
-<summary><strong>前端生成、关于页与性能预设截图</strong></summary>
-
-
-
-| 插件前端生成 | 全能模拟器 ROM 前端 |
-
-| :---: | :---: |
-
-| ![插件前端模式](screenshots/release_v1/release-forwarder.png) | ![全能 ROM 前端模式](screenshots/release_v1/release-romfrontend.png) |
+  ![解锁器模式](screenshots/release_v1/release-unlocker.png)
 
 
 
-| 关于 / 使用须知 | 性能预设下拉说明 |
+- **插件前端生成**
 
-| :---: | :---: |
-
-| ![关于页](screenshots/release_v1/release-about.png) | ![性能预设说明](screenshots/release_v1/release-perf-presets.png) |
+  ![插件前端模式](screenshots/release_v1/release-forwarder.png)
 
 
 
-</details>
+- **全能模拟器 ROM 前端**
+
+  ![全能 ROM 前端模式](screenshots/release_v1/release-romfrontend.png)
+
+
+
+- **关于 / 使用须知**
+
+  ![关于页](screenshots/release_v1/release-about.png)
+
+
+
+- **性能预设下拉说明**
+
+  ![性能预设说明](screenshots/release_v1/release-perf-presets.png)
 
 
 
@@ -202,69 +234,63 @@
 
 
 
-```bash
+    # 查看 NSP 信息
 
-# 查看 NSP 信息
-
-SwitchNro2NspPack.exe --inspect "game.nsp" "D:\path\prod.keys"
+    SwitchNro2NspPack.exe --inspect "game.nsp" "D:\path\prod.keys"
 
 
 
-# 打包 BASE / UPD / DLC / 解锁器
+    # 打包 BASE / UPD / DLC / 解锁器
 
-SwitchNro2NspPack.exe --pack --mode=Base --source="源目录" --out="输出目录" --tid=0100ABCD00000000 --name=MyGame --keys="prod.keys" --fw=18.1.0 --gen=0x11
+    SwitchNro2NspPack.exe --pack --mode=Base --source="源目录" --out="输出目录" --tid=0100ABCD00000000 --name=MyGame --keys="prod.keys" --fw=18.1.0 --gen=0x11
 
-SwitchNro2NspPack.exe --pack --mode=Update --source="改动文件目录" --out="输出目录" --tid=0100ABCD00000000 --name=MyGame --version=65536 --displayver=1.0.1 --keys="prod.keys" --baseprogramnca="本体.nsp"
+    SwitchNro2NspPack.exe --pack --mode=Update --source="改动文件目录" --out="输出目录" --tid=0100ABCD00000000 --name=MyGame --version=65536 --displayver=1.0.1 --keys="prod.keys" --baseprogramnca="本体.nsp"
 
-SwitchNro2NspPack.exe --pack --mode=Dlc --source="data目录" --out="输出目录" --tid=0100ABCD00001001 --name=MyDLC --keys="prod.keys"
+    SwitchNro2NspPack.exe --pack --mode=Dlc --source="data目录" --out="输出目录" --tid=0100ABCD00001001 --name=MyDLC --keys="prod.keys"
 
-SwitchNro2NspPack.exe --pack --mode=DlcUnlocker --out="输出目录" --tid=0100ABCD00000000 --name=MyGame --dlc=1 --count=10 --keys="prod.keys"
-
-
-
-# 生成插件前端 / 全能模拟器 ROM 前端
-
-SwitchNro2NspPack.exe --forwarder "sdmc:/switch/game/game.nro" "输出目录" "prod.keys" MyGame --cores=3 --bits=36
-
-SwitchNro2NspPack.exe --romfrontend "playlist.lpl" "输出目录" "prod.keys" MyRoms --core="retroarch/cores/fbneo_libretro_libnx.nro" --args=--fullscreen
+    SwitchNro2NspPack.exe --pack --mode=DlcUnlocker --out="输出目录" --tid=0100ABCD00000000 --name=MyGame --dlc=1 --count=10 --keys="prod.keys"
 
 
 
-# 结构排查与换图工具
+    # 生成插件前端 / 全能模拟器 ROM 前端
 
-SwitchNro2NspPack.exe --nspdiag "补丁.nsp" "prod.keys"
+    SwitchNro2NspPack.exe --forwarder "sdmc:/switch/game/game.nro" "输出目录" "prod.keys" MyGame --cores=3 --bits=36
 
-SwitchNro2NspPack.exe --bktrdiag "补丁.nsp" "prod.keys"
-
-SwitchNro2NspPack.exe --nspdump "本体.nsp" "导出目录" "prod.keys"
-
-SwitchNro2NspPack.exe --replaceasset "源目录" icon "new_icon.png"
-
-SwitchNro2NspPack.exe --nroinfo "game.nro"
-
-```
+    SwitchNro2NspPack.exe --romfrontend "playlist.lpl" "输出目录" "prod.keys" MyRoms --core="retroarch/cores/fbneo_libretro_libnx.nro" --args=--fullscreen
 
 
 
-| 参数 | 作用说明 |
+    # 结构排查与换图工具
 
-| :--- | :--- |
+    SwitchNro2NspPack.exe --nspdiag "补丁.nsp" "prod.keys"
 
-| `--mode=<Base\|Update\|Dlc\|DlcUnlocker\|Forwarder\|RomFrontend>` | 选择打包模式 |
+    SwitchNro2NspPack.exe --bktrdiag "补丁.nsp" "prod.keys"
 
-| `--keys=<路径>` / `--fw=<x.y.z>` / `--gen=<1-32 或 0xN>` | 密钥路径、系统版本、密钥世代（后两项互不影响） |
+    SwitchNro2NspPack.exe --nspdump "本体.nsp" "导出目录" "prod.keys"
 
-| `--baseprogramnca=<本体 NSP/XCI/NCA>` | UPD 开启 BKTR 增量打包时填入的本体文件 |
+    SwitchNro2NspPack.exe --replaceasset "源目录" icon "new_icon.png"
 
-| `--version=<数字>` / `--displayver=<版本串>` | UPD 的内部数字版本 / 玩家看到的显示版本 |
+    SwitchNro2NspPack.exe --nroinfo "game.nro"
 
-| `--cores=<3\|4>` / `--bits=<36\|39>` | 前端的 CPU 核心数 / 内存地址空间预设 |
 
-| `--sdmcpath=` / `--args=` / `--screenshot=<0\|1>` / `--videocapture=<0\|1>` | 前端的 TF 卡路径、启动参数以及截图/录像权限 |
 
-| `--core=` / `--rompath=` / `--ranro=` | ROM 前端指定核心与 ROM 路径 |
+**常用参数说明：**
 
-| `--tidmode=<sequential\|stride\|custom\|scan>` / `--dlc=` / `--stride=` / `--count=` / `--tidSlots=` | DLC 解锁器的编号批量规则 |
+- `--mode=<Base|Update|Dlc|DlcUnlocker|Forwarder|RomFrontend>`：选择打包模式
+
+- `--keys=<路径>` / `--fw=<x.y.z>` / `--gen=<1-32 或 0xN>`：密钥路径、系统版本、密钥世代（后两项互不影响）
+
+- `--baseprogramnca=<本体 NSP/XCI/NCA>`：UPD 开启 BKTR 增量打包时填入的本体文件
+
+- `--version=<数字>` / `--displayver=<版本串>`：UPD 的内部数字版本 / 玩家看到的显示版本
+
+- `--cores=<3|4>` / `--bits=<36|39>`：前端的 CPU 核心数 / 内存地址空间预设
+
+- `--sdmcpath=` / `--args=` / `--screenshot=<0|1>` / `--videocapture=<0|1>`：前端的 TF 卡路径、启动参数以及截图/录像权限
+
+- `--core=` / `--rompath=` / `--ranro=`：ROM 前端指定核心与 ROM 路径
+
+- `--tidmode=<sequential|stride|custom|scan>` / `--dlc=` / `--stride=` / `--count=` / `--tidSlots=`：DLC 解锁器的编号批量规则
 
 
 
@@ -292,17 +318,43 @@ SwitchNro2NspPack.exe --nroinfo "game.nro"
 
 
 
-| 预设名称 | CPU 核心 | 可用地址空间 | 对应 CLI 参数 | 底层 NPDM 值 | 什么时候选它 |
+- **默认（3 核 / 36-bit，上限 4 GiB）**
 
-| :--- | :---: | :---: | :--- | :--- | :--- |
+  - CLI 参数：`--cores=3 --bits=36`
 
-| **默认** | 3 | 36-bit（4 GiB） | `--cores=3 --bits=36` | flags `0x2C0003`、KAC `0x020073B7` | 大多数插件、自制程序、轻量模拟器核心；最稳最省心 |
+  - 底层 NPDM：flags `0x2C0003`、KAC `0x020073B7`
 
-| **高性能** | 4 | 36-bit（4 GiB） | `--cores=4 --bits=36` | flags `0x2C0003`、KAC `0x030073F7` | 吃 CPU 算力、但内存需求正常的移植游戏或核心 |
+  - 适用：大多数插件、自制程序、轻量模拟器核心；最稳最省心。
 
-| **大内存** | 3 | 39-bit（512 GiB） | `--cores=3 --bits=39` | flags `0x2C0007`、KAC `0x020073B7` | 需要加载大 ROM 或大贴图缓存，同时留 1 核给系统 |
 
-| **高性能力** | 4 | 39-bit（512 GiB） | `--cores=4 --bits=39` | flags `0x2C0007`、KAC `0x030073F7` | 吃配置的大型 3D 移植或重负载模拟器核心 |
+
+- **高性能（4 核 / 36-bit，上限 4 GiB）**
+
+  - CLI 参数：`--cores=4 --bits=36`
+
+  - 底层 NPDM：flags `0x2C0003`、KAC `0x030073F7`
+
+  - 适用：吃 CPU 算力、但内存需求正常的移植游戏或核心。
+
+
+
+- **大内存（3 核 / 39-bit，上限 512 GiB）**
+
+  - CLI 参数：`--cores=3 --bits=39`
+
+  - 底层 NPDM：flags `0x2C0007`、KAC `0x020073B7`
+
+  - 适用：需要加载大 ROM 或大贴图缓存，同时留 1 核给系统。
+
+
+
+- **高性能力（4 核 / 39-bit，上限 512 GiB）**
+
+  - CLI 参数：`--cores=4 --bits=39`
+
+  - 底层 NPDM：flags `0x2C0007`、KAC `0x030073F7`
+
+  - 适用：吃配置的大型 3D 移植或重负载模拟器核心。
 
 
 
@@ -310,19 +362,17 @@ SwitchNro2NspPack.exe --nroinfo "game.nro"
 
 
 
-| 区别项 | 插件前端 | 全能模拟器 ROM 前端 |
+**两种前端模式的其余区别：**
 
-| :--- | :--- | :--- |
+- **启动程序路径（`nextNroPath`）**：插件前端为 `sdmc:/switch/.../xxx.nro`；ROM 前端为 `sdmc:<corePath>`。
 
-| 启动程序路径（`nextNroPath`） | `sdmc:/switch/.../xxx.nro` | `sdmc:<corePath>` |
+- **启动参数（`nextArgv`）**：插件前端为 `sdmc:/switch/.../xxx.nro [附加参数]`；ROM 前端为 `sdmc:<corePath> "sdmc:<romPath>" [附加参数]`。
 
-| 启动参数（`nextArgv`） | `sdmc:/switch/.../xxx.nro [附加参数]` | `sdmc:<corePath> "sdmc:<romPath>" [附加参数]` |
+- **默认开关**：插件前端默认允许截图、录像；ROM 前端额外支持勾选追加 `--fullscreen`。
 
-| 默认开关 | 允许截图、允许录像 | 默认不全屏（可勾选追加 `--fullscreen`）、允许截图、允许录像 |
+- **NACP 权限写入**：均写入 `0x30FA` 截图、`0x30FB` 录像。
 
-| NACP 权限写入 | `0x30FA` 截图、`0x30FB` 录像 | 同左，可额外带全屏启动参数 |
-
-| 显示版本号来源 | 手动填写 > NRO 内置 > `1.0.0` | 同左 |
+- **显示版本号来源**：手动填写 > NRO 内置 > `1.0.0`。
 
 
 
@@ -350,15 +400,11 @@ SwitchNro2NspPack.exe --nroinfo "game.nro"
 
 
 
-| 模式 | CNMT 类型 | `0x18` | `0x28` | 扩展头 |
+- **BASE**：CNMT 类型 `0x80` Application，`0x18` 为 `0`，`0x28` 为 `RequiredSystemVersion`，无扩展头。
 
-| :--- | :--- | :---: | :--- | :--- |
+- **UPD**：CNMT 类型 `0x81` Patch + `0x18`，`0x18` 为 `0`，`0x28` 为 `RequiredSystemVersion`，扩展头 `ApplicationId = baseId`。
 
-| BASE | `0x80` Application | `0` | `RequiredSystemVersion` | 无 |
-
-| UPD | `0x81` Patch + `0x18` | `0` | `RequiredSystemVersion` | `ApplicationId = baseId` |
-
-| DLC / 解锁器 | `0x82` AddOnContent + `0x10` | `0` | 固定 `0x00010000` | `LinkedId = baseId`，`RequiredApplicationVersion = 0` |
+- **DLC / 解锁器**：CNMT 类型 `0x82` AddOnContent + `0x10`，`0x18` 为 `0`，`0x28` 固定 `0x00010000`，扩展头 `LinkedId = baseId`、`RequiredApplicationVersion = 0`。
 
 
 
@@ -366,25 +412,19 @@ SwitchNro2NspPack.exe --nroinfo "game.nro"
 
 
 
-```text
+    源目录/
 
-源目录/
+    ├── exefs/  romfs/  logo/  control/  htmldoc/  legalinfo/   ← idOffset 0
 
-├── exefs/  romfs/  logo/  control/  htmldoc/  legalinfo/   ← idOffset 0
+    ├── program1/{exefs,romfs,logo}/  control1/  htmldoc1/  legalinfo1/  ← idOffset 1
 
-├── program1/{exefs,romfs,logo}/  control1/  htmldoc1/  legalinfo1/  ← idOffset 1
+    ├── program2/{exefs,romfs,logo}/  control2/  htmldoc2/  legalinfo2/  ← idOffset 2
 
-├── program2/{exefs,romfs,logo}/  control2/  htmldoc2/  legalinfo2/  ← idOffset 2
-
-└── …（最多 program63）
-
-```
+    └── …（最多 program63）
 
 
 
-<details>
-
-<summary><strong>BKTR 增量补丁、LegalInformation 与前端注入细节（点击展开）</strong></summary>
+### 4.4 BKTR 增量补丁、LegalInformation 与前端注入细节
 
 
 
@@ -404,10 +444,6 @@ SwitchNro2NspPack.exe --nroinfo "game.nro"
 
 
 
-</details>
-
-
-
 ---
 
 
@@ -420,37 +456,33 @@ SwitchNro2NspPack.exe --nroinfo "game.nro"
 
 
 
-```bash
+    cd SwitchNro2NspPack
 
-cd SwitchNro2NspPack
+    dotnet build -c Release --nologo
 
-dotnet build -c Release --nologo
-
-dotnet publish -c Release -o publish --nologo
-
-```
+    dotnet publish -c Release -o publish --nologo
 
 
 
-```xml
+关键配置（`SwitchNro2NspPack.csproj`）：
 
-<OutputType>WinExe</OutputType>
 
-<TargetFramework>net10.0</TargetFramework>
 
-<Version>1.0.0</Version>
+    <OutputType>WinExe</OutputType>
 
-<PublishSingleFile>true</PublishSingleFile>
+    <TargetFramework>net10.0</TargetFramework>
 
-<SelfContained>true</SelfContained>
+    <Version>1.0.0</Version>
 
-<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishSingleFile>true</PublishSingleFile>
 
-<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
 
-<OptimizationPreference>Speed</OptimizationPreference>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
 
-```
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+    <OptimizationPreference>Speed</OptimizationPreference>
 
 
 
@@ -476,21 +508,19 @@ dotnet publish -c Release -o publish --nologo
 
 
 
-| 参考项目 / 文档 | 参考内容 |
+**参考项目与文档：**
 
-| :--- | :--- |
+- [sphaira](https://github.com/NaGaa95/sphaira)：forwarder 结构、`forwarder_id` 哈希与 NPDM/NACP 补丁思路
 
-| [sphaira](https://github.com/NaGaa95/sphaira) | forwarder 结构、`forwarder_id` 哈希与 NPDM/NACP 补丁思路 |
+- [Vita3K-nx](https://github.com/NaGaa95/Vita3K-nx)：forwarder 与性能预设方向
 
-| [Vita3K-nx](https://github.com/NaGaa95/Vita3K-nx) | forwarder 与性能预设方向 |
+- [TooTallNate/switch-tools](https://github.com/TooTallNate/switch-tools) / [NSP Forwarder Generator](https://nsp-forwarder.n8.io/retroarch)：RetroArch ROM 前端路径格式、规范化与 NACP 权限标志
 
-| [TooTallNate/switch-tools](https://github.com/TooTallNate/switch-tools) / [NSP Forwarder Generator](https://nsp-forwarder.n8.io/retroarch) | RetroArch ROM 前端路径格式、规范化与 NACP 权限标志 |
+- [Switchbrew Wiki](https://switchbrew.org/wiki/NCA) / [switch-tools](https://github.com/switchbrew/switch-tools)：NCA / CNMT / NSO / NRO / ASET 格式定义
 
-| [Switchbrew Wiki](https://switchbrew.org/wiki/NCA) / [switch-tools](https://github.com/switchbrew/switch-tools) | NCA / CNMT / NSO / NRO / ASET 格式定义 |
+- [Atmosphère](https://github.com/Atmosphere-NX/Atmosphere)：BKTR、`BucketTree` 结构与错误码定义
 
-| [Atmosphère](https://github.com/Atmosphere-NX/Atmosphere) | BKTR、`BucketTree` 结构与错误码定义 |
-
-| [LZ4 Block Format](https://github.com/lz4/lz4/blob/dev/doc/lz4_Block_format.md) | `src/Lz4Block.cs` 块压缩算法参考 |
+- [LZ4 Block Format](https://github.com/lz4/lz4/blob/dev/doc/lz4_Block_format.md)：`src/Lz4Block.cs` 块压缩算法参考
 
 
 
