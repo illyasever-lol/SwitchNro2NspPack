@@ -8,11 +8,11 @@
 
 
 
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)](#编译方式)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)](#5-自己编译源码)
 
-[![Runtime](https://img.shields.io/badge/.NET-10%20SelfContained-512BD4?style=flat-square)](#编译方式)
+[![Runtime](https://img.shields.io/badge/.NET-10%20SelfContained-512BD4?style=flat-square)](#5-自己编译源码)
 
-[![License](https://img.shields.io/badge/license-GPL--2.0--only%20%2B%20MITNC--1.0-green?style=flat-square)](#上游借物鸣谢)
+[![License](https://img.shields.io/badge/license-GPL--2.0--only%20%2B%20MITNC--1.0-green?style=flat-square)](#6-致谢与免责声明)
 
 
 
